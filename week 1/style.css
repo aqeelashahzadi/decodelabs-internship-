@@ -1,0 +1,71 @@
+/* Palette & Typography [cite: 106-115] */
+:root {
+    --mocha: #A5856F;
+    --blue: #A0D4E0;
+    --grey: #F2F0EA;
+    --ink: #1A1A1A;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: var(--grey);
+    color: var(--ink);
+}
+
+.container { width: 90%; max-width: 1200px; margin: 0 auto; }
+
+/* Flexbox for Nav [cite: 141] */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.nav-links { display: none; list-style: none; gap: 20px; }
+
+/* Fluid Typography [cite: 153] */
+h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    color: var(--mocha);
+}
+
+/* Mobile-First: Single Column [cite: 150] */
+.layout-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 5px solid var(--blue);
+}
+
+/* Media Queries for Desktop [cite: 152] */
+@media (min-width: 1024px) {
+    .nav-links { display: flex; }
+    .menu-btn { display: none; }
+    
+    /* CSS Grid Macro Layout [cite: 139] */
+    .layout-grid {
+        grid-template-columns: 3fr 1fr;
+    }
+}
+
+.btn {
+    background: var(--mocha);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+footer { background: var(--ink); color: white; padding: 40px 0; text-align: center; }
